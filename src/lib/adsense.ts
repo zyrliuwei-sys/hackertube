@@ -4,10 +4,3 @@ export function adsenseClient(value: string | undefined) {
   if (!/^(?:ca-)?pub-\d{16}$/.test(raw)) return '';
   return raw.startsWith('ca-') ? raw : `ca-${raw}`;
 }
-
-export function adsTxt(value: string | undefined) {
-  const client = adsenseClient(value);
-  return client
-    ? `google.com, ${client.slice(3)}, DIRECT, f08c47fec0942fa0\n`
-    : '';
-}

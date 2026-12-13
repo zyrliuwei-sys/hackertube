@@ -856,7 +856,7 @@
   "admin.settings.groups.cookie_consent.title": "Cookie Consent",
   "admin.settings.groups.cookie_consent.description": "Show a cookie banner to visitors. Until they accept, Google Analytics runs in Consent Mode (no cookies) and AdSense ads are not loaded. Plausible is cookieless and unaffected.",
   "admin.settings.groups.adsense.title": "Google AdSense",
-  "admin.settings.groups.adsense.description": "Inject the AdSense script sitewide and serve /ads.txt from the configured publisher ID",
+  "admin.settings.groups.adsense.description": "The site uses AdSense for ads. CreatorsHouse hosts the seller list at /ads.txt.",
   "admin.settings.groups.crisp.title": "Crisp",
   "admin.settings.groups.crisp.description": "Crisp live chat widget",
   "admin.settings.groups.tawk.title": "Tawk.to",

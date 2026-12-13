@@ -1,17 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { envConfigs } from '@/config';
-import { adsTxt } from '@/lib/adsense';
+function redirectAdsTxt() {
+  return Response.redirect('https://adstxt.creatorshouse.ai/23346632110', 302);
+}
 
 export const Route = createFileRoute('/ads.txt')({
   server: {
     handlers: {
-      GET: () => {
-        const body = adsTxt(envConfigs.adsense_client);
-        return new Response(body, {
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        });
-      },
+      GET: redirectAdsTxt,
+      HEAD: redirectAdsTxt,
     },
   },
 });

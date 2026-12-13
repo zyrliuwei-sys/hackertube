@@ -1,3 +1,10 @@
+## 2026-12-13 — Hosted ads.txt
+
+`GET` and `HEAD` requests for `/ads.txt` now return a 302 redirect to
+`https://adstxt.creatorshouse.ai/23346632110`. Manage authorized sellers in
+CreatorsHouse. The AdSense environment variables still control the account
+meta tag and advertising script. No database or environment changes are needed.
+
 ## 2026-11-13 — Enable the owner-supplied AdSense snippet
 
 The owner supplied the official loader, account meta tag and ads.txt entry for

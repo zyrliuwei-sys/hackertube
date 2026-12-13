@@ -8,13 +8,14 @@ import contexts from '../src/data/hackertube/discussion-context.json';
 import batch from '../src/data/hackertube/editorial-batch.json';
 import catalog from '../src/data/hackertube/videos.json';
 import records from '../src/data/hackertube/watch-editorials.json';
-import { adsenseClient, adsTxt } from '../src/lib/adsense';
+import { adsenseClient } from '../src/lib/adsense';
 import {
   editorialText,
   validEditorial,
   wordCount,
 } from '../src/lib/editorial-validation';
 import { selectEditorialVideos } from '../src/lib/video-ranking';
+import { Route as adsTxtRoute } from '../src/routes/ads[.]txt';
 import {
   getChannelProfiles,
   getCuratedPaths,
@@ -177,7 +178,7 @@ test('eight curated paths have complete goals, four to seven stages and real vid
   }
 });
 
-test('ads.txt and the loader share a strict publisher identifier and reject placeholders', () => {
+test('the AdSense loader accepts only valid publisher identifiers', () => {
   for (const input of [
     '',
     'pub-【PUBLISHER_ID】',
@@ -186,27 +187,34 @@ test('ads.txt and the loader share a strict publisher identifier and reject plac
     'ca-pub-1234567890123456&x=1',
   ]) {
     assert.equal(adsenseClient(input), '');
-    assert.equal(adsTxt(input), '');
   }
   // Test-only syntactically valid ID; never used as application configuration.
-  assert.equal(
-    adsTxt('ca-pub-1234567890123456'),
-    'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n'
-  );
   assert.equal(
     adsenseClient('pub-1234567890123456'),
     'ca-pub-1234567890123456'
   );
 });
 
-test('automatic Cloudflare builds retain the owner publisher and nonempty ads.txt', () => {
+test('automatic Cloudflare builds retain the owner publisher and loader', () => {
   const client = adsenseClient(production.vars.VITE_ADSENSE_CLIENT);
   assert.ok(client);
   assert.equal(production.vars.VITE_ADSENSE_ENABLED, 'true');
-  assert.match(
-    adsTxt(client),
-    /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0\n$/
-  );
+});
+
+test('ads.txt sends GET and HEAD to the fixed hosted seller list', () => {
+  const handlers = adsTxtRoute.options.server!.handlers as Record<
+    'GET' | 'HEAD',
+    () => Response
+  >;
+  for (const method of ['GET', 'HEAD'] as const) {
+    const response = handlers[method]();
+    assert.equal(response.status, 302);
+    assert.equal(
+      response.headers.get('location'),
+      'https://adstxt.creatorshouse.ai/23346632110'
+    );
+    assert.equal(response.body, null);
+  }
 });
 
 test('new information pages meet their editorial length and advertising disclosure requirements', () => {

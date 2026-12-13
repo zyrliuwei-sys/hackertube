@@ -234,7 +234,7 @@ export function getSettingGroups(): SettingGroup[] {
       name: 'adsense',
       title: 'Google AdSense',
       description:
-        'Inject the AdSense script sitewide and serve /ads.txt from the configured publisher ID',
+        'The site uses AdSense for ads. CreatorsHouse hosts the seller list at /ads.txt.',
       tab: 'ads',
     },
 
@@ -1075,7 +1075,7 @@ export function getSettings(): Setting[] {
       title: 'Publisher ID',
       type: 'text',
       placeholder: 'ca-pub-XXXXXXXXXXXXXXXX',
-      tip: 'Your AdSense publisher ID — also used to generate /ads.txt',
+      tip: 'The site uses the publisher ID in the deployment configuration. Manage ads.txt in CreatorsHouse.',
       group: 'adsense',
       tab: 'ads',
     },

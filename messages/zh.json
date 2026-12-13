@@ -856,7 +856,7 @@
   "admin.settings.groups.cookie_consent.title": "Cookie 同意弹框",
   "admin.settings.groups.cookie_consent.description": "向访客展示 Cookie 弹框。访客同意前，Google Analytics 以 Consent Mode 运行（不写 cookie），AdSense 广告不加载。Plausible 不使用 cookie，不受影响。",
   "admin.settings.groups.adsense.title": "Google AdSense",
-  "admin.settings.groups.adsense.description": "全站注入 AdSense 脚本，并根据配置的 Publisher ID 生成 /ads.txt",
+  "admin.settings.groups.adsense.description": "本站使用 AdSense 展示广告，/ads.txt 的授权卖家列表由 CreatorsHouse 托管。",
   "admin.settings.groups.crisp.title": "Crisp",
   "admin.settings.groups.crisp.description": "Crisp 客服聊天组件",
   "admin.settings.groups.tawk.title": "Tawk.to",
